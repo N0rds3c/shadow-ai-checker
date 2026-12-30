@@ -5,13 +5,14 @@ on:
   pull_request:
 
 jobs:
-  check:
+  # Named "ci" because the repo's ruleset requires a check with that name.
+  ci:
+    name: ci
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Takes the pnpm version from "packageManager" in package.json.
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
       - uses: actions/setup-node@v4
         with:
           node-version: 22
